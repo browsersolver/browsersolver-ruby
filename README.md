@@ -4,7 +4,7 @@ The official Ruby SDK for the [BrowserSolver](https://www.browsersolver.com) web
 
 Unlock, render, crawl and screenshot any website — anti-bot bypass and technology detection through one API.
 
-The SDK exposes **9 methods**, one per documented endpoint, plus a generic `request`. It only uses the Ruby standard library.
+The SDK exposes **10 methods**, one per documented endpoint, plus a generic `request`. It only uses the Ruby standard library.
 
 ## Requirements
 
@@ -137,11 +137,12 @@ A transport is any object with `call(method:, url:, headers:, body:, timeout:)` 
 
 ## Endpoints
 
-9 methods, generated from the [OpenAPI document](https://app.browsersolver.com/openapi).
+10 methods, generated from the [OpenAPI document](https://app.browsersolver.com/openapi).
 
 | Method | HTTP | Description |
 | --- | --- | --- |
-| `jobs` | GET `/v1/jobs/{id}` | Poll the status, progress (0–100) and result of a job started with is_async=true. Polling is free. Poll until status is terminal: Completed… |
+| `feedback` | POST `/v1/feedback` | Tell the BrowserSolver team about a problem or a need you met with this API: an error, wrong or missing data, docs that do not match the AP… |
+| `jobs` | GET `/v1/jobs/{id}` | Poll the status, progress (0–100) and result of a job started with is_async=true. |
 | `stats` | GET `/v1/stats` | Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 mea… |
 | `usage` | GET `/v1/usage` | Retrieve real-time usage statistics and credit balance for your BrowserSolver account. |
 | `website_antibot` | GET `/v1/website/antibot` | Single-pass scan that names the bot-protection vendor in front of a URL so you can choose the right BrowserSolver fetch tier next. |

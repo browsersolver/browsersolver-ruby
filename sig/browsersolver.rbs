@@ -61,6 +61,7 @@ module BrowserSolver
   type request_options = { ?method: String, ?timeout: Numeric?, ?headers: Hash[String, String], ?max_retries: Integer }
 
   module Operations
+    def feedback: (message: String, ?title: String, ?category: String, ?severity: String, ?endpoint: String, ?request_id: String, ?agent: Hash[untyped, untyped], ?evidence: Array[untyped], ?fields: String, ?is_async: bool, ?soft_fail: bool, ?request_options: request_options?) -> JsonResponse
     def jobs: (id: String, ?request_options: request_options?) -> JsonResponse
     def stats: (?engine: String, ?path: String, ?request_options: request_options?) -> JsonResponse
     def usage: (?request_options: request_options?) -> JsonResponse

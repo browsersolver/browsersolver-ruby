@@ -218,6 +218,7 @@ class ClientTest < Minitest::Test
   end
 
   REQUIRED = {
+    "feedback" => { message: "test" },
     "jobs" => { id: "test" },
     "website_antibot" => { query: "https://www.cloudflare.com/" },
     "website_crawler" => { query: "https://books.toscrape.com/" },

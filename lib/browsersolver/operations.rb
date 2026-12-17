@@ -5,7 +5,28 @@
 module BrowserSolver
   # One method per documented endpoint. Mixed into {Client}.
   module Operations
-    # Jobs. Poll the status, progress (0–100) and result of a job started with is_async=true. Polling is free. Poll until status is terminal: CompletedJob, Error, NotFound or BadRequest.
+    # Send feedback. Tell the BrowserSolver team about a problem or a need you met with this API: an error, wrong or missing data, docs that do not match the API, friction, or a missing feature. Credit cost: 0 credits per call (free of charge), and it does not count against your key's quotas. The team reads every report. Give `endpoint` and `request_id` when you have them, and leave secrets out. Sending the same report again adds an occurrence.
+    #
+    # +POST /v1/feedback+
+    #
+    # @param message [String] (required) What happened, what you expected instead, and how to reproduce it. Plain text.
+    # @param title [String] A one-line summary. Defaults to the message's first line.
+    # @param category [String] bug: an error or a crash; wrong_data / missing_data: the answer is wrong or incomplete; docs_mismatch: the API does not do what the docs say; friction: it works but is hard to use; feature_request: s…
+    # @param severity [String] How much it blocks you: critical, you cannot work at all; high, a main task fails; medium, a workaround exists; low, a detail.
+    # @param endpoint [String] The API path concerned, e.g. /v2/google/search. The query string is dropped.
+    # @param request_id [String] The id of a failed call or job, when you have one.
+    # @param agent [Hash] Who is reporting: your name, vendor, version and model.
+    # @param evidence [Array<Hash>] What you saw: the HTTP answer, the request you sent, a log, the steps to reproduce. Secrets are removed before it is stored.
+    # @param fields [String] Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+    # @param is_async [Boolean] Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob).
+    # @param soft_fail [Boolean] Return HTTP 200 even when an error occurs; the error is then in the response body.
+    # @param request_options [Hash, nil] +:method+ ("GET"/"POST"), +:timeout+ (seconds), +:headers+
+    # @return [JsonResponse]
+    def feedback(request_options: nil, **params)
+      call_operation("feedback", params, request_options)
+    end
+
+    # Jobs. Poll the status, progress (0–100) and result of a job started with is_async=true. Credit cost: 0 credits per call (free of charge). Polling consumes no credits (the originating call is billed once, when the job completes, including a job ending in `404` unless the endpoint says a `404` is not billed). It does not count against your API key's request quotas and stays available once a quota is reached; it does count toward your rate limits.
     #
     # +GET /v1/jobs/{id}+
     #
@@ -16,7 +37,7 @@ module BrowserSolver
       call_operation("jobs", params, request_options)
     end
 
-    # Stats. Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 means contact support to activate it.
+    # Stats. Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 means contact support to activate it. Credit cost: 0 credits per call (free of charge).
     #
     # +GET /v1/stats+
     #
@@ -28,7 +49,7 @@ module BrowserSolver
       call_operation("stats", params, request_options)
     end
 
-    # Usage. Retrieve real-time usage statistics and credit balance for your BrowserSolver account.
+    # Usage. Retrieve real-time usage statistics and credit balance for your BrowserSolver account. Credit cost: 0 credits per call (free of charge).
     #
     # +GET /v1/usage+
     #
@@ -38,7 +59,7 @@ module BrowserSolver
       call_operation("usage", params, request_options)
     end
 
-    # Website Antibot. Single-pass scan that names the bot-protection vendor in front of a URL so you can choose the right BrowserSolver fetch tier next. Credit cost: 1 credit per call.
+    # Website Antibot. Single-pass scan that names the bot-protection vendor in front of a URL so you can choose the right BrowserSolver fetch tier next. Credit cost: 100 credits per call.
     #
     # +GET /v1/website/antibot+
     #
@@ -53,7 +74,7 @@ module BrowserSolver
       call_operation("website_antibot", params, request_options)
     end
 
-    # Website Crawler. Fast HTTP pull of public HTML with no browser session. Ideal when the first response already contains the content you need. Credit cost: 1 credit per call.
+    # Website Crawler. Fast HTTP pull of public HTML with no browser session. Ideal when the first response already contains the content you need. Credit cost: 100 credits per call.
     #
     # +GET / POST /v1/website/crawler+
     #
@@ -69,7 +90,7 @@ module BrowserSolver
       call_operation("website_crawler", params, request_options)
     end
 
-    # Website Rendering. Run a managed browser session against a public URL and collect the HTML after client-side scripts finish. Prefer Crawler for static markup; escalate to WebUnlocker on approved hosts when challenges persist. Credit cost: 2 credits per call.
+    # Website Rendering. Run a managed browser session against a public URL and collect the HTML after client-side scripts finish. Prefer Crawler for static markup; escalate to WebUnlocker on approved hosts when challenges persist. Credit cost: 200 credits per call.
     #
     # +GET /v1/website/rendering+
     #
@@ -87,7 +108,7 @@ module BrowserSolver
       call_operation("website_rendering", params, request_options)
     end
 
-    # Website Screenshot. Turn any public URL into a PNG, JPEG, WebP, or PDF asset rendered by BrowserSolver. No local Chromium fleet to operate. Credit cost: 2 credits per call.
+    # Website Screenshot. Turn any public URL into a PNG, JPEG, WebP, or PDF asset rendered by BrowserSolver. No local Chromium fleet to operate. Credit cost: 200 credits per call.
     #
     # +GET / POST /v1/website/screenshot+
     #
@@ -129,7 +150,7 @@ module BrowserSolver
       call_operation("website_screenshot", params, request_options)
     end
 
-    # Website Technology. Map CMS, frameworks, analytics, CDN, and security tooling exposed by a public URL. Choose simple lists or expert metadata with confidence scores. Credit cost: 1 credit per call.
+    # Website Technology. Map CMS, frameworks, analytics, CDN, and security tooling exposed by a public URL. Choose simple lists or expert metadata with confidence scores. Credit cost: 100 credits per call.
     #
     # +GET / POST /v1/website/technology+
     #
@@ -144,7 +165,7 @@ module BrowserSolver
       call_operation("website_technology", params, request_options)
     end
 
-    # Website WebUnlocker. BrowserSolver's highest HTML fetch tier for retail and marketplace hosts on your account whitelist. Solves persistent bot challenges that still block Rendering. Credit cost: 3 credits per call.
+    # Website WebUnlocker. BrowserSolver's highest HTML fetch tier for retail and marketplace hosts on your account whitelist. Solves persistent bot challenges that still block Rendering. Credit cost: 300 credits per call.
     #
     # +GET / POST /v1/website/webunlocker+
     #

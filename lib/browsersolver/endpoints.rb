@@ -5,6 +5,13 @@
 module BrowserSolver
   # Path, methods, response kind and parameter names of every documented operation.
   ENDPOINTS = {
+    "feedback" => {
+      path: "/v1/feedback",
+      methods: ["POST"].freeze,
+      response: :json,
+      required: ["message"].freeze,
+      params: ["message", "title", "category", "severity", "endpoint", "request_id", "agent", "evidence", "fields", "is_async", "soft_fail"].freeze
+    }.freeze,
     "jobs" => {
       path: "/v1/jobs/{id}",
       methods: ["GET"].freeze,
